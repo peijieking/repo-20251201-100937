@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>复古拍立得相机</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: row;
+        }
+
+        .camera-section {
+            width: 500px;
+            height: 100vh;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 50px;
+        }
+
+        .camera-container {
+            display: flex;
+            width: 450px;
+            height: 600px;
+            background: #2c2c2c;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .camera-frame {
+            width: 100%;
+            height: 350px;
+            background: #000;
+            border: 10px solid #3d3d3d;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .camera-lens {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #4a4a4a 100%);
+            border-radius: 50%;
+            border: 3px solid #666;
+        }
+
+        .camera-lens::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background: #111;
+            border-radius: 50%;
+        }
+
+        .camera-lens::after {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            width: 15px;
+            height: 15px;
+            background: #333;
+            border-radius: 50%;
+        }
+
+        .camera-container.active {
+            display: flex;
+        }
+
+        #video {
+            width: 80%;
+            max-width: 600px;
+            border: 5px solid #fff;
+            border-radius: 10px;
+            background: #000;
+        }
+
+        .camera-controls {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-capture {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            font-size: 0;
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+            border: 5px solid #fff;
+            position: relative;
+        }
+
+        .btn-capture::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+
+        .btn-capture:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-close {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .photo-strip {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1001;
+            display: none;
+        }
+
+        .photo-strip.active {
+            display: block;
+            animation: photoEject 0.8s ease-out;
+        }
+
+        @keyframes photoEject {
+            0% {
+                transform: translateX(-50%) translateY(100%);
+            }
+            70% {
+                transform: translateX(-50%) translateY(-20%);
+            }
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .polaroid-photo {
+            width: 250px;
+            background: white;
+            padding: 20px 20px 60px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid-photo:hover {
+            transform: rotate(-2deg) scale(1.05);
+        }
+
+        .polaroid-photo img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border: 2px solid #333;
+        }
+
+        .photo-section {
+            flex: 1;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 40px 20px;
+        }
+
+        .photo-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .photo-section::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .photo-section::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .photo-section::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+        }
+
+        .photo-section::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .photo-item {
+            background: white;
+            padding: 20px 20px 60px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            cursor: move;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .photo-item.dragging {
+            opacity: 0.5;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border: 2px solid #333;
+        }
+
+        .photo-date {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: #666;
+            font-weight: 300;
+        }
+
+        @media (max-width: 768px) {
+            .camera-icon {
+                bottom: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+            }
+
+            .camera-icon svg {
+                width: 25px;
+                height: 25px;
+            }
+
+            #video {
+                width: 95%;
+            }
+
+            .btn-capture {
+                width: 70px;
+                height: 70px;
+            }
+
+            .polaroid-photo {
+                width: 200px;
+                padding: 15px 15px 50px 15px;
+            }
+
+            .polaroid-photo img {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 相机区域 -->
+    <div class="camera-section">
+        <div class="camera-container" id="cameraContainer">
+            <div class="camera-frame">
+                <div class="camera-lens"></div>
+                <video id="video" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+            </div>
+            <div class="camera-controls">
+                <button class="btn btn-capture" id="captureBtn" title="拍照">拍照</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 照片区域 -->
+    <div class="photo-section">
+        <!-- 照片弹出条 -->
+        <div class="photo-strip" id="photoStrip">
+            <div class="polaroid-photo" id="polaroidPreview"></div>
+        </div>
+
+        <!-- 照片墙 -->
+        <div class="photo-wall" id="photoWall"></div>
+    </div>
+
+    <script>
+        const cameraIcon = document.getElementById('cameraIcon');
+        const cameraContainer = document.getElementById('cameraContainer');
+        const closeCamera = document.getElementById('closeCamera');
+        const video = document.getElementById('video');
+        const captureBtn = document.getElementById('captureBtn');
+        const photoStrip = document.getElementById('photoStrip');
+        const polaroidPreview = document.getElementById('polaroidPreview');
+        const photoWall = document.getElementById('photoWall');
+
+        let stream;
+        let isDragging = false;
+        let draggedElement = null;
+
+        // 初始化相机
+        async function initCamera() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: 'user' }, 
+                    audio: false 
+                });
+                video.srcObject = stream;
+            } catch (err) {
+                alert('无法访问摄像头: ' + err.message);
+            }
+        }
+
+        // 页面加载时初始化相机
+        window.addEventListener('load', initCamera);
+
+        // 拍照功能
+        captureBtn.addEventListener('click', () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0);
+
+            // 生成拍立得风格照片
+            const polaroidCanvas = document.createElement('canvas');
+            const polaroidWidth = 300;
+            const polaroidHeight = 400;
+            polaroidCanvas.width = polaroidWidth;
+            polaroidCanvas.height = polaroidHeight;
+            const polaroidCtx = polaroidCanvas.getContext('2d');
+
+            // 填充白色背景
+            polaroidCtx.fillStyle = '#ffffff';
+            polaroidCtx.fillRect(0, 0, polaroidWidth, polaroidHeight);
+
+            // 绘制照片区域
+            const photoX = 25;
+            const photoY = 25;
+            const photoWidth = 250;
+            const photoHeight = 250;
+
+            // 添加边框
+            polaroidCtx.strokeStyle = '#333333';
+            polaroidCtx.lineWidth = 3;
+            polaroidCtx.strokeRect(photoX - 2, photoY - 2, photoWidth + 4, photoHeight + 4);
+
+            // 绘制照片
+            polaroidCtx.drawImage(canvas, photoX, photoY, photoWidth, photoHeight);
+
+            // 模拟拍立得的复古效果
+            polaroidCtx.fillStyle = 'rgba(255, 228, 196, 0.3)';
+            polaroidCtx.fillRect(photoX, photoY, photoWidth, photoHeight);
+
+            // 转换为图片URL
+            const photoDataUrl = polaroidCanvas.toDataURL('image/png');
+
+            // 显示照片弹出动画
+            showPhotoEject(photoDataUrl);
+
+            // 添加到照片墙
+            setTimeout(() => {
+                addToPhotoWall(photoDataUrl);
+            }, 800);
+        });
+
+        // 照片弹出动画
+        function showPhotoEject(photoDataUrl) {
+            polaroidPreview.innerHTML = `<img src="${photoDataUrl}" alt="拍立得照片">`;
+            photoStrip.classList.add('active');
+
+            // 2秒后自动移除
+            setTimeout(() => {
+                photoStrip.classList.remove('active');
+            }, 2000);
+        }
+
+        // 添加到照片墙
+        function addToPhotoWall(photoDataUrl) {
+            const photoItem = document.createElement('div');
+            photoItem.className = 'photo-item';
+            photoItem.draggable = true;
+
+            const now = new Date();
+            const dateString = now.toLocaleString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            photoItem.innerHTML = `
+                <img src="${photoDataUrl}" alt="拍立得照片">
+                <div class="photo-date">${dateString}</div>
+            `;
+
+            // 添加拖拽事件
+            photoItem.addEventListener('dragstart', handleDragStart);
+            photoItem.addEventListener('dragover', handleDragOver);
+            photoItem.addEventListener('drop', handleDrop);
+            photoItem.addEventListener('dragend', handleDragEnd);
+
+            photoWall.appendChild(photoItem);
+        }
+
+        // 拖拽事件处理
+        function handleDragStart(e) {
+            draggedElement = this;
+            isDragging = true;
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleDragOver(e) {
+            if (e.preventDefault) {
+                e.preventDefault();
+            }
+            e.dataTransfer.dropEffect = 'move';
+            return false;
+        }
+
+        function handleDrop(e) {
+            if (e.stopPropagation) {
+                e.stopPropagation();
+            }
+
+            if (draggedElement !== this) {
+                const photos = Array.from(photoWall.children);
+                const draggedIndex = photos.indexOf(draggedElement);
+                const dropIndex = photos.indexOf(this);
+
+                if (draggedIndex < dropIndex) {
+                    photoWall.insertBefore(draggedElement, this.nextSibling);
+                } else {
+                    photoWall.insertBefore(draggedElement, this);
+                }
+            }
+
+            return false;
+        }
+
+        function handleDragEnd(e) {
+            isDragging = false;
+            this.classList.remove('dragging');
+        }
+    </script>
+</body>
+</html>
