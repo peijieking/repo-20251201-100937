@@ -1,0 +1,503 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* 左右面板布局 */
+.left-panel {
+    flex: 1;
+    min-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+}
+
+.right-panel {
+    flex: 1;
+    min-width: 400px;
+}
+
+/* 摄像头预览 */
+.camera-preview {
+    position: relative;
+    margin: 0 auto 30px;
+    width: 480px;
+    height: 360px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+#video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000;
+}
+
+.camera-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 20px solid rgba(255, 255, 255, 0.8);
+    pointer-events: none;
+}
+
+.frame-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 3px solid rgba(0, 0, 0, 0.6);
+}
+
+.frame-corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(0, 0, 0, 0.8);
+    border-radius: 5px;
+}
+
+.frame-corner.top-left {
+    top: 20px;
+    left: 20px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.frame-corner.top-right {
+    top: 20px;
+    right: 20px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.frame-corner.bottom-left {
+    bottom: 20px;
+    left: 20px;
+    border-right: none;
+    border-top: none;
+}
+
+.frame-corner.bottom-right {
+    bottom: 20px;
+    right: 20px;
+    border-left: none;
+    border-top: none;
+}
+
+/* 复古相机UI */
+.polaroid-camera {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    z-index: 100;
+}
+
+.camera-body {
+    width: 320px;
+    height: 280px;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+    border-radius: 20px 20px 30px 30px;
+    position: relative;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+    border: 4px solid #2d2d2d;
+}
+
+.camera-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: linear-gradient(180deg, #2d2d2d 0%, #1a1a1a 100%);
+    border-radius: 16px 16px 0 0;
+    border-bottom: 2px solid #0f0f0f;
+}
+
+.camera-knob {
+    position: absolute;
+    top: 10px;
+    width: 30px;
+    height: 20px;
+    background: radial-gradient(circle, #444 0%, #222 100%);
+    border-radius: 8px;
+    border: 2px solid #111;
+}
+
+.left-knob {
+    left: 30px;
+}
+
+.right-knob {
+    right: 30px;
+}
+
+.film-counter {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 25px;
+    background: #111;
+    border: 2px solid #333;
+    border-radius: 5px;
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.camera-front {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 20px;
+}
+
+.camera-lens {
+    position: absolute;
+    top: 40px;
+    left: 60px;
+}
+
+.lens-outer {
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, #333 0%, #000 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #222;
+    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.9);
+}
+
+.lens-ring {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(180deg, #444 0%, #222 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #111;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.lens-middle {
+    width: 55px;
+    height: 55px;
+    background: radial-gradient(circle, #222 0%, #000 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #333;
+}
+
+.lens-inner {
+    width: 35px;
+    height: 35px;
+    background: #000;
+    border-radius: 50%;
+    border: 2px solid #444;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.camera-flash {
+    position: absolute;
+    top: 50px;
+    right: 40px;
+    width: 50px;
+    height: 40px;
+    background: linear-gradient(180deg, #ffffff 0%, #cccccc 100%);
+    border-radius: 8px;
+    border: 3px solid #222;
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flash-icon {
+    font-size: 20px;
+    opacity: 0.6;
+}
+
+.camera-viewfinder {
+    position: absolute;
+    top: 110px;
+    right: 50px;
+    width: 30px;
+    height: 30px;
+    background: #000;
+    border: 3px solid #333;
+    border-radius: 50%;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.camera-brand {
+    position: absolute;
+    top: 160px;
+    right: 30px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+.capture-btn {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ff4757 0%, #e84118 100%);
+    border: 4px solid #222;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    transition: all 0.2s ease;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-inner {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(180deg, #ff6b6b 0%, #ee5a52 100%);
+    border-radius: 50%;
+    border: 2px solid #2d2d2d;
+}
+
+.capture-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.7);
+}
+
+.capture-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.film-door {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    width: 120px;
+    height: 80px;
+    background: linear-gradient(180deg, #2d2d2d 0%, #1a1a1a 100%);
+    border: 3px solid #111;
+    border-radius: 8px;
+}
+
+.film-stripe {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    height: 15px;
+    background: linear-gradient(90deg, #ff0000 0%, #ff9900 25%, #ffff00 50%, #00ff00 75%, #0000ff 100%);
+    border: 2px solid #111;
+}
+
+.camera-strap {
+    position: absolute;
+    top: -20px;
+    width: 30px;
+    height: 60px;
+    background: linear-gradient(180deg, #8b4513 0%, #654321 100%);
+    border: 3px solid #5c3720;
+    border-radius: 15px;
+}
+
+.left-strap {
+    left: 20px;
+}
+
+.right-strap {
+    right: 20px;
+}
+
+/* 照片墙 */
+.photo-wall {
+    margin-top: 50px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    min-height: 300px;
+}
+
+.photo-wall h3 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.photo-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* 拍立得照片样式 */
+.polaroid-photo {
+    position: relative;
+    width: 220px;
+    background: #fff;
+    padding: 15px 15px 40px;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    cursor: move;
+    transition: all 0.3s ease;
+    animation: photoEject 0.8s ease forwards;
+}
+
+@keyframes photoEject {
+    0% {
+        transform: translateY(200px) scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        transform: translateY(-20px) scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.polaroid-photo:hover {
+    transform: translateY(-10px) rotate(2deg);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.polaroid-photo img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    background: #000;
+}
+
+.polaroid-photo .photo-caption {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+}
+
+/* 闪光灯效果 */
+.flash-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: 1000;
+    animation: flash 0.2s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes flash {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    .left-panel,
+    .right-panel {
+        min-width: auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .camera-preview {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4/3;
+    }
+    
+    .camera-body {
+        width: 280px;
+        height: 240px;
+    }
+    
+    .camera-lens {
+        left: 40px;
+    }
+    
+    .lens-outer {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .lens-ring {
+        width: 65px;
+        height: 65px;
+    }
+    
+    .lens-middle {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .lens-inner {
+        width: 28px;
+        height: 28px;
+    }
+}
