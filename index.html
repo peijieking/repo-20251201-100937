@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>复古拍立得相机</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 摄像头预览区域 -->
+        <div class="camera-preview">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="canvas" style="display: none;"></canvas>
+        </div>
+
+        <!-- 照片墙 -->
+        <div class="photo-wall" id="photoWall">
+            <h2>照片墙</h2>
+        </div>
+
+        <!-- 拍立得相机 -->
+    <div class="polaroid-camera" id="polaroidCamera">
+        <div class="camera-body">
+            <div class="camera-strap"></div>
+            <div class="camera-flash"></div>
+            <div class="camera-screen">
+                <video id="cameraScreen" autoplay muted playsinline></video>
+                <div class="screen-info">REC</div>
+            </div>
+            <div class="camera-lens">
+                <div class="lens-outer-ring"></div>
+                <div class="lens-middle-ring"></div>
+                <div class="lens-inner-ring"></div>
+                <div class="lens-glass">
+                    <div class="lens-reflection"></div>
+                    <div class="lens-center"></div>
+                </div>
+                <div class="lens-focus-ring">
+                    <span>1.0m</span>
+                    <span>2.0m</span>
+                    <span>∞</span>
+                </div>
+            </div>
+            <div class="camera-details"></div>
+            <div class="camera-label">POLAROID</div>
+        </div>
+        <button class="shutter-btn" id="shutterBtn">拍照</button>
+    </div>
+
+        <!-- 相纸弹出区域 -->
+        <div class="paper-tray" id="paperTray">
+            <div class="polaroid-paper" id="polaroidPaper">
+                <div class="paper-photo" id="paperPhoto"></div>
+                <div class="paper-border"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
