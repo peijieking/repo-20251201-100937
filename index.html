@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>复古拍立得相机</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧：相机界面 -->
+        <div class="left-panel">
+            <!-- 摄像头预览 -->
+            <div class="camera-preview">
+                <video id="video" autoplay playsinline></video>
+                <div class="camera-frame">
+                    <div class="frame-inner">
+                        <div class="frame-corner top-left"></div>
+                        <div class="frame-corner top-right"></div>
+                        <div class="frame-corner bottom-left"></div>
+                        <div class="frame-corner bottom-right"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 复古相机UI -->
+            <div class="polaroid-camera">
+                <div class="camera-body">
+                    <div class="camera-top">
+                        <div class="camera-knob left-knob"></div>
+                        <div class="camera-knob right-knob"></div>
+                        <div class="film-counter">10</div>
+                    </div>
+                    <div class="camera-front">
+                        <div class="camera-lens">
+                            <div class="lens-outer">
+                                <div class="lens-ring">
+                                    <div class="lens-middle">
+                                        <div class="lens-inner"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="camera-flash">
+                            <div class="flash-icon">⚡</div>
+                        </div>
+                        <div class="camera-viewfinder"></div>
+                        <div class="camera-brand">POLAROID</div>
+                        <button id="captureBtn" class="capture-btn">
+                            <div class="btn-inner"></div>
+                        </button>
+                        <div class="film-door">
+                            <div class="film-stripe"></div>
+                        </div>
+                    </div>
+                    <div class="camera-strap left-strap"></div>
+                    <div class="camera-strap right-strap"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧：照片墙 -->
+        <div class="right-panel">
+            <div class="photo-wall" id="photoWall">
+                <h3>我的拍立得相册</h3>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
